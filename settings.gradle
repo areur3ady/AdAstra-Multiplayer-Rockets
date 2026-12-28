@@ -1,0 +1,14 @@
+pluginManagement {
+    plugins {
+        id 'fabric-loom' version '1.9-SNAPSHOT' apply false
+    }
+    repositories {
+        maven {
+            name = 'Fabric'
+            url = 'https://maven.fabricmc.net/'
+        }
+        gradlePluginPortal()
+    }
+}
+
+rootProject.name = 'AdAstra-Multiplayer-Rockets'

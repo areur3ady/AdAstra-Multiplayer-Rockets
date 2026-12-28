@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "adastra_multiplayer_rockets",
+  "version": "${version}",
+  "name": "Ad Astra: Multiplayer Rockets",
+  "description": "Allows configurable multi-player seating and tamed pet transport in Ad Astra rockets and landers.",
+  "authors": [
+    "areur3ady"
+  ],
+  "contact": {
+    "homepage": "https://github.com/areur3ady/AdAstra-Multiplayer-Rockets",
+    "sources": "https://github.com/areur3ady/AdAstra-Multiplayer-Rockets",
+    "issues": "https://github.com/areur3ady/AdAstra-Multiplayer-Rockets/issues"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "earth.terrarium.adastra.multiplayer.AdAstraMultiplayerRockets"
+    ]
+  },
+  "mixins": [
+    "adastra_multiplayer_rockets.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*",
+    "ad_astra": "*"
+  }
+}

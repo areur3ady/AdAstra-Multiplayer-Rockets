@@ -1,0 +1,9 @@
+{
+  "message.adastra_multiplayer_rockets.rocket_full": "火箭座位已满 (%s/%s)",
+  "message.adastra_multiplayer_rockets.boarded_pets": "已将 %s 只宠物安置进火箭 (%s/%s)",
+  "message.adastra_multiplayer_rockets.auto_boarded_pets": "%s 只跟随中的宠物已自动登舱 (%s/%s)",
+  "message.adastra_multiplayer_rockets.unloaded_pet": "已从载具中放出 %s",
+  "message.adastra_multiplayer_rockets.waiting_for_pilot": "已抵达太空，等待驾驶员 %s 选择目的地...",
+  "message.adastra_multiplayer_rockets.pets_dismounted": "%s 只宠物已随你离开着陆器",
+  "message.adastra_multiplayer_rockets.cannot_board_mob": "该生物未驯服或未在配置中允许乘船"
+}

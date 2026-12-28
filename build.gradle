@@ -1,0 +1,72 @@
+plugins {
+    id 'java'
+    id 'fabric-loom'
+}
+
+version = "${mod_version}+mc${mc_version}"
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = "Fabric"
+        url = "https://maven.fabricmc.net/"
+    }
+}
+
+loom {
+    mixin.defaultRefmapName = "adastra_multiplayer_rockets.refmap.json"
+}
+
+def localProps = new Properties()
+def localPropsFile = rootProject.file("local.properties")
+if (localPropsFile.exists()) {
+    localPropsFile.withInputStream { localProps.load(it) }
+}
+
+def modsDirPath = project.findProperty("adAstraModsDir")
+    ?: localProps.getProperty("adAstraModsDir")
+    ?: System.getenv("AD_ASTRA_MODS_DIR")
+    ?: "libs"
+def adAstraModsDir = file(modsDirPath)
+
+dependencies {
+    minecraft "com.mojang:minecraft:${mc_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:0.16.14"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:0.119.4+1.21.4"
+
+    modCompileOnly fileTree(dir: adAstraModsDir, includes: [
+        "adastra-*.jar",
+        "common-storage-lib-*.jar",
+        "ResourcefulLib-*.jar",
+        "resourcefulconfig-*.jar"
+    ])
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.encoding = 'UTF-8'
+    it.options.release = 21
+}
+
+processResources {
+    inputs.property "version", project.version
+
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
+
+jar {
+    from("LICENSE") {
+        rename { "${it}_${project.base.archivesName.get()}" }
+    }
+}

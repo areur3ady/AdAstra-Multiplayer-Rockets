@@ -1,0 +1,9 @@
+{
+  "message.adastra_multiplayer_rockets.rocket_full": "Rocket is full (%s/%s)",
+  "message.adastra_multiplayer_rockets.boarded_pets": "Boarded %s pet(s) into the rocket (%s/%s)",
+  "message.adastra_multiplayer_rockets.auto_boarded_pets": "%s following pet(s) boarded automatically (%s/%s)",
+  "message.adastra_multiplayer_rockets.unloaded_pet": "Unloaded %s from the vehicle",
+  "message.adastra_multiplayer_rockets.waiting_for_pilot": "Reached space, waiting for pilot %s to choose a destination...",
+  "message.adastra_multiplayer_rockets.pets_dismounted": "%s pet(s) exited the lander with you",
+  "message.adastra_multiplayer_rockets.cannot_board_mob": "This mob is not a tamed pet or not allowed by config"
+}
