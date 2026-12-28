@@ -49,6 +49,8 @@ dependencies {
         "common-storage-lib-*.jar",
         "ResourcefulLib-*.jar",
         "resourcefulconfig-*.jar"
+    ], excludes: [
+        "adastra-multiplayer-rockets-*.jar"
     ])
 }
 
