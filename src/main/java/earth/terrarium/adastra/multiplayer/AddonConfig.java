@@ -24,7 +24,7 @@ public final class AddonConfig {
 
     private static AddonConfig INSTANCE = new AddonConfig();
 
-    /** Maximum number of passengers (players + pets) per Rocket / Lander (1..16). */
+    /** Maximum number of passengers (players + pets/mobs) per Rocket / Lander (1..64). */
     public int maxPassengers = 4;
 
     /** Allow tamed pets (wolves, cats, parrots, tamed horses, etc.) to ride rockets & landers. */
@@ -72,7 +72,7 @@ public final class AddonConfig {
     }
 
     private void sanitize() {
-        this.maxPassengers = Mth.clamp(this.maxPassengers, 1, 16);
+        this.maxPassengers = Mth.clamp(this.maxPassengers, 1, 64);
         this.autoBoardPetRadius = Mth.clamp(this.autoBoardPetRadius, 1.0, 24.0);
     }
 
