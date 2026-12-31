@@ -41,25 +41,33 @@ public abstract class RocketMixin {
             cir.setReturnValue(InteractionResult.PASS);
             return;
         }
-        if (player.isSecondaryUseActive() || rocket.isLaunching() || rocket.hasLaunched()) {
+        if (rocket.isLaunching() || rocket.hasLaunched()) {
+            return;
+        }
+
+        ItemStack handStack = player.getItemInHand(hand);
+        if (player.isSecondaryUseActive()) {
+            // Shift + Right-Click with a Lead unloads one non-player passenger if any are onboard
+            boolean hasNonPlayer = rocket.getPassengers().stream().anyMatch(p -> !(p instanceof Player));
+            if (handStack.is(Items.LEAD) && hasNonPlayer) {
+                if (!rocket.level().isClientSide()) {
+                    PassengerHelper.tryUnloadOneNonPlayerPassenger(rocket, player, handStack);
+                    cir.setReturnValue(InteractionResult.CONSUME);
+                } else {
+                    cir.setReturnValue(InteractionResult.SUCCESS);
+                }
+            }
             return;
         }
 
         if (!rocket.level().isClientSide()) {
-            // 1. If the player is holding leashed mobs/pets, board them instead of boarding the player
+            // 1. If the player is actively holding leashed mobs/pets, board them instead of boarding the player
             if (PassengerHelper.tryBoardLeashedEntities(rocket, player)) {
                 cir.setReturnValue(InteractionResult.CONSUME);
                 return;
             }
 
-            // 2. If holding a Lead (with no external leashed mobs) and rocket has non-player passengers, unload one
-            ItemStack handStack = player.getItemInHand(hand);
-            if (handStack.is(Items.LEAD) && PassengerHelper.tryUnloadOneNonPlayerPassenger(rocket, player, handStack)) {
-                cir.setReturnValue(InteractionResult.CONSUME);
-                return;
-            }
-
-            // 3. Friendly full-capacity message
+            // 2. Friendly full-capacity message; otherwise fall through so the player boards normally
             AddonConfig cfg = AddonConfig.get();
             if (rocket.getPassengers().size() >= cfg.maxPassengers) {
                 PassengerHelper.notifyActionBar(player, Component.translatable(
